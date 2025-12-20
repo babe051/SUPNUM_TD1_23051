@@ -25,8 +25,7 @@ public class Server {
     @NotBlank(message = "IP address is required")
     private String ipAddress;
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ServerStatus status;
+    private Boolean status;
 }
 

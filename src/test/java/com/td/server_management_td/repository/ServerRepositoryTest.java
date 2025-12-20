@@ -1,7 +1,6 @@
 package com.td.server_management_td.repository;
 
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +28,7 @@ class ServerRepositoryTest {
         testServer = new Server();
         testServer.setName("Test Server");
         testServer.setIpAddress("192.168.1.100");
-        testServer.setStatus(ServerStatus.STOPPED);
+        testServer.setStatus(false);
     }
 
     @Test
@@ -41,7 +40,7 @@ class ServerRepositoryTest {
         assertNotNull(saved.getId());
         assertEquals("Test Server", saved.getName());
         assertEquals("192.168.1.100", saved.getIpAddress());
-        assertEquals(ServerStatus.STOPPED, saved.getStatus());
+        assertEquals(false, saved.getStatus());
     }
 
     @Test
@@ -98,8 +97,8 @@ class ServerRepositoryTest {
     @Test
     void testFindAll() {
         // Given
-        Server server1 = new Server(null, "Server 1", "192.168.1.1", ServerStatus.STOPPED);
-        Server server2 = new Server(null, "Server 2", "192.168.1.2", ServerStatus.RUNNING);
+        Server server1 = new Server(null, "Server 1", "192.168.1.1", false);
+        Server server2 = new Server(null, "Server 2", "192.168.1.2", true);
         entityManager.persistAndFlush(server1);
         entityManager.persistAndFlush(server2);
 
@@ -130,14 +129,14 @@ class ServerRepositoryTest {
         // Given
         Server saved = entityManager.persistAndFlush(testServer);
         saved.setName("Updated Name");
-        saved.setStatus(ServerStatus.RUNNING);
+        saved.setStatus(true);
 
         // When
         Server updated = serverRepository.save(saved);
 
         // Then
         assertEquals("Updated Name", updated.getName());
-        assertEquals(ServerStatus.RUNNING, updated.getStatus());
+        assertEquals(true, updated.getStatus());
     }
 }
 

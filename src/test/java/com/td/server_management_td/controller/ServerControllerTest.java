@@ -2,7 +2,6 @@ package com.td.server_management_td.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import com.td.server_management_td.service.ServerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,14 +40,14 @@ class ServerControllerTest {
         testServer.setId(1L);
         testServer.setName("Test Server");
         testServer.setIpAddress("192.168.1.100");
-        testServer.setStatus(ServerStatus.STOPPED);
+        testServer.setStatus(false);
     }
 
     @Test
     void testListServers() throws Exception {
         // Given
-        Server server1 = new Server(1L, "Server 1", "192.168.1.1", ServerStatus.STOPPED);
-        Server server2 = new Server(2L, "Server 2", "192.168.1.2", ServerStatus.RUNNING);
+        Server server1 = new Server(1L, "Server 1", "192.168.1.1", false);
+        Server server2 = new Server(2L, "Server 2", "192.168.1.2", true);
         List<Server> servers = Arrays.asList(server1, server2);
         when(serverService.listServers()).thenReturn(servers);
 
@@ -60,7 +59,7 @@ class ServerControllerTest {
                 .andExpect(jsonPath("$[0].id").value(1))
                 .andExpect(jsonPath("$[0].name").value("Server 1"))
                 .andExpect(jsonPath("$[1].id").value(2))
-                .andExpect(jsonPath("$[1].status").value("RUNNING"));
+                .andExpect(jsonPath("$[1].status").value(true));
 
         verify(serverService, times(1)).listServers();
     }
@@ -76,7 +75,7 @@ class ServerControllerTest {
         createdServer.setId(1L);
         createdServer.setName("New Server");
         createdServer.setIpAddress("192.168.1.200");
-        createdServer.setStatus(ServerStatus.STOPPED);
+        createdServer.setStatus(false);
 
         when(serverService.createServer(any(Server.class))).thenReturn(createdServer);
 
@@ -130,13 +129,13 @@ class ServerControllerTest {
     @Test
     void testGetServerStatus() throws Exception {
         // Given
-        when(serverService.getServerStatus(1L)).thenReturn(ServerStatus.RUNNING);
+        when(serverService.getServerStatus(1L)).thenReturn(true);
 
         // When & Then
         mockMvc.perform(get("/api/servers/1/status"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.status").value("RUNNING"));
+                .andExpect(jsonPath("$.status").value(true));
 
         verify(serverService, times(1)).getServerStatus(1L);
     }
@@ -144,7 +143,7 @@ class ServerControllerTest {
     @Test
     void testStartServer() throws Exception {
         // Given
-        testServer.setStatus(ServerStatus.RUNNING);
+        testServer.setStatus(true);
         when(serverService.startServer(1L)).thenReturn(testServer);
 
         // When & Then
@@ -152,7 +151,7 @@ class ServerControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.status").value("RUNNING"));
+                .andExpect(jsonPath("$.status").value(true));
 
         verify(serverService, times(1)).startServer(1L);
     }
@@ -160,7 +159,7 @@ class ServerControllerTest {
     @Test
     void testStopServer() throws Exception {
         // Given
-        testServer.setStatus(ServerStatus.STOPPED);
+        testServer.setStatus(false);
         when(serverService.stopServer(1L)).thenReturn(testServer);
 
         // When & Then

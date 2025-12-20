@@ -1,7 +1,6 @@
 package com.td.server_management_td.service;
 
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import com.td.server_management_td.repository.ServerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,14 +34,14 @@ class ServerServiceImplTest {
         testServer.setId(1L);
         testServer.setName("Test Server");
         testServer.setIpAddress("192.168.1.100");
-        testServer.setStatus(ServerStatus.STOPPED);
+        testServer.setStatus(false);
     }
 
     @Test
     void testListServers() {
         // Given
-        Server server1 = new Server(1L, "Server 1", "192.168.1.1", ServerStatus.STOPPED);
-        Server server2 = new Server(2L, "Server 2", "192.168.1.2", ServerStatus.RUNNING);
+        Server server1 = new Server(1L, "Server 1", "192.168.1.1", false);
+        Server server2 = new Server(2L, "Server 2", "192.168.1.2", true);
         List<Server> servers = Arrays.asList(server1, server2);
         when(serverRepository.findAll()).thenReturn(servers);
 
@@ -72,7 +71,7 @@ class ServerServiceImplTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(ServerStatus.STOPPED, result.getStatus());
+        assertEquals(false, result.getStatus());
         assertEquals("New Server", result.getName());
         verify(serverRepository, times(1)).save(any(Server.class));
     }
@@ -114,10 +113,10 @@ class ServerServiceImplTest {
         when(serverRepository.findById(1L)).thenReturn(Optional.of(testServer));
 
         // When
-        ServerStatus status = serverService.getServerStatus(1L);
+        Boolean status = serverService.getServerStatus(1L);
 
         // Then
-        assertEquals(ServerStatus.STOPPED, status);
+        assertEquals(false, status);
         verify(serverRepository, times(1)).findById(1L);
     }
 
@@ -145,7 +144,7 @@ class ServerServiceImplTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(ServerStatus.RUNNING, testServer.getStatus());
+        assertEquals(true, testServer.getStatus());
         verify(serverRepository, times(1)).findById(1L);
         verify(serverRepository, times(1)).save(testServer);
     }
@@ -153,7 +152,7 @@ class ServerServiceImplTest {
     @Test
     void testStopServer() {
         // Given
-        testServer.setStatus(ServerStatus.RUNNING);
+        testServer.setStatus(true);
         when(serverRepository.findById(1L)).thenReturn(Optional.of(testServer));
         when(serverRepository.save(any(Server.class))).thenReturn(testServer);
 
@@ -162,7 +161,7 @@ class ServerServiceImplTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(ServerStatus.STOPPED, testServer.getStatus());
+        assertEquals(false, testServer.getStatus());
         verify(serverRepository, times(1)).findById(1L);
         verify(serverRepository, times(1)).save(testServer);
     }
@@ -170,7 +169,7 @@ class ServerServiceImplTest {
     @Test
     void testDeleteServerWhenStopped() {
         // Given
-        testServer.setStatus(ServerStatus.STOPPED);
+        testServer.setStatus(false);
         when(serverRepository.findById(1L)).thenReturn(Optional.of(testServer));
         doNothing().when(serverRepository).delete(testServer);
 
@@ -185,7 +184,7 @@ class ServerServiceImplTest {
     @Test
     void testDeleteServerWhenRunning() {
         // Given
-        testServer.setStatus(ServerStatus.RUNNING);
+        testServer.setStatus(true);
         when(serverRepository.findById(1L)).thenReturn(Optional.of(testServer));
 
         // When & Then
