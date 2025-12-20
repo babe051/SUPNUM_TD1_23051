@@ -1,7 +1,6 @@
 package com.td.server_management_td.service;
 
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import com.td.server_management_td.repository.ServerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +25,7 @@ public class ServerServiceImpl implements ServerService {
 
     @Override
     public Server createServer(Server server) {
-        server.setStatus(ServerStatus.STOPPED);
+        server.setStatus(false);
         return serverRepository.save(server);
     }
 
@@ -39,7 +38,7 @@ public class ServerServiceImpl implements ServerService {
 
     @Override
     @Transactional(readOnly = true)
-    public ServerStatus getServerStatus(Long id) {
+    public Boolean getServerStatus(Long id) {
         Server server = getServerOrThrow(id);
         return server.getStatus();
     }
@@ -47,21 +46,21 @@ public class ServerServiceImpl implements ServerService {
     @Override
     public Server startServer(Long id) {
         Server server = getServerOrThrow(id);
-        server.setStatus(ServerStatus.RUNNING);
+        server.setStatus(true);
         return serverRepository.save(server);
     }
 
     @Override
     public Server stopServer(Long id) {
         Server server = getServerOrThrow(id);
-        server.setStatus(ServerStatus.STOPPED);
+        server.setStatus(false);
         return serverRepository.save(server);
     }
 
     @Override
     public void deleteServer(Long id) {
         Server server = getServerOrThrow(id);
-        if (server.getStatus() == ServerStatus.RUNNING) {
+        if (Boolean.TRUE.equals(server.getStatus())) {
             throw new IllegalStateException("Cannot delete a running server. Stop the server first.");
         }
         serverRepository.delete(server);

@@ -4,21 +4,13 @@
            xmlns:tns="http://supnum.com/servers"
            elementFormDefault="qualified">
 
-    <!-- Server Status Enum -->
-    <xs:simpleType name="ServerStatus">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="STOPPED"/>
-            <xs:enumeration value="RUNNING"/>
-        </xs:restriction>
-    </xs:simpleType>
-
     <!-- Server Element -->
     <xs:complexType name="Server">
         <xs:sequence>
             <xs:element name="id" type="xs:long" minOccurs="0"/>
             <xs:element name="name" type="xs:string"/>
             <xs:element name="ipAddress" type="xs:string"/>
-            <xs:element name="status" type="tns:ServerStatus"/>
+            <xs:element name="status" type="xs:boolean"/>
         </xs:sequence>
     </xs:complexType>
 
@@ -89,7 +81,7 @@
     <xs:element name="GetServerStatusResponse">
         <xs:complexType>
             <xs:sequence>
-                <xs:element name="status" type="tns:ServerStatus"/>
+                <xs:element name="status" type="xs:boolean"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

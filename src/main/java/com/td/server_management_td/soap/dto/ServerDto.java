@@ -29,7 +29,7 @@ public class ServerDto {
     private String ipAddress;
     
     @XmlElement(namespace = "http://supnum.com/servers", required = true)
-    private ServerStatusDto status;
+    private Boolean status;
 
     public Long getId() {
         return id;
@@ -55,11 +55,11 @@ public class ServerDto {
         this.ipAddress = ipAddress;
     }
 
-    public ServerStatusDto getStatus() {
+    public Boolean getStatus() {
         return status;
     }
 
-    public void setStatus(ServerStatusDto status) {
+    public void setStatus(Boolean status) {
         this.status = status;
     }
 }

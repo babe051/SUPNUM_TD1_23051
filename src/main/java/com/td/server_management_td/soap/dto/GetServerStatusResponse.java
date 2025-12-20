@@ -19,13 +19,13 @@ import lombok.NoArgsConstructor;
 public class GetServerStatusResponse {
     
     @XmlElement(namespace = "http://supnum.com/servers", required = true)
-    private ServerStatusDto status;
+    private Boolean status;
 
-    public ServerStatusDto getStatus() {
+    public Boolean getStatus() {
         return status;
     }
 
-    public void setStatus(ServerStatusDto status) {
+    public void setStatus(Boolean status) {
         this.status = status;
     }
 }

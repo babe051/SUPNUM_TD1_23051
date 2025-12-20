@@ -1,9 +1,7 @@
 package com.td.server_management_td.soap.mapper;
 
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import com.td.server_management_td.soap.dto.ServerDto;
-import com.td.server_management_td.soap.dto.ServerStatusDto;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -20,7 +18,7 @@ public class ServerMapper {
         dto.setId(server.getId());
         dto.setName(server.getName());
         dto.setIpAddress(server.getIpAddress());
-        dto.setStatus(toStatusDto(server.getStatus()));
+        dto.setStatus(server.getStatus());
         return dto;
     }
 
@@ -32,9 +30,7 @@ public class ServerMapper {
         server.setId(dto.getId());
         server.setName(dto.getName());
         server.setIpAddress(dto.getIpAddress());
-        if (dto.getStatus() != null) {
-            server.setStatus(toStatus(dto.getStatus()));
-        }
+        server.setStatus(dto.getStatus());
         return server;
     }
 
@@ -45,20 +41,6 @@ public class ServerMapper {
         return servers.stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
-    }
-
-    public ServerStatusDto toStatusDto(ServerStatus status) {
-        if (status == null) {
-            return null;
-        }
-        return ServerStatusDto.valueOf(status.name());
-    }
-
-    public ServerStatus toStatus(ServerStatusDto statusDto) {
-        if (statusDto == null) {
-            return null;
-        }
-        return ServerStatus.valueOf(statusDto.name());
     }
 }
 

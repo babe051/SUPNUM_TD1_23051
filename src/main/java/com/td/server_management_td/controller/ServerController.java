@@ -1,7 +1,6 @@
 package com.td.server_management_td.controller;
 
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import com.td.server_management_td.service.ServerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -48,7 +47,7 @@ public class ServerController {
     @GetMapping("/{id}/status")
     @Operation(summary = "Get server status", description = "Retrieve the current status of a server")
     public ResponseEntity<ServerStatusResponse> getServerStatus(@PathVariable Long id) {
-        ServerStatus status = serverService.getServerStatus(id);
+        Boolean status = serverService.getServerStatus(id);
         return ResponseEntity.ok(new ServerStatusResponse(status));
     }
 
@@ -74,6 +73,6 @@ public class ServerController {
     }
 
     // DTO for status response
-    public record ServerStatusResponse(ServerStatus status) {}
+    public record ServerStatusResponse(Boolean status) {}
 }
 

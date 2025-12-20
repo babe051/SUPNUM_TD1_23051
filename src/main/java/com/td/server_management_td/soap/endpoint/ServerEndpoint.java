@@ -1,7 +1,6 @@
 package com.td.server_management_td.soap.endpoint;
 
 import com.td.server_management_td.model.Server;
-import com.td.server_management_td.model.ServerStatus;
 import com.td.server_management_td.service.ServerService;
 import com.td.server_management_td.soap.dto.*;
 import com.td.server_management_td.soap.mapper.ServerMapper;
@@ -75,9 +74,9 @@ public class ServerEndpoint {
     @ResponsePayload
     public GetServerStatusResponse getServerStatus(@RequestPayload GetServerStatusRequest request) {
         try {
-            ServerStatus status = serverService.getServerStatus(request.getId());
+            Boolean status = serverService.getServerStatus(request.getId());
             GetServerStatusResponse response = new GetServerStatusResponse();
-            response.setStatus(serverMapper.toStatusDto(status));
+            response.setStatus(status);
             return response;
         } catch (RuntimeException e) {
             throw createSoapFault("Error getting server status: " + e.getMessage());
